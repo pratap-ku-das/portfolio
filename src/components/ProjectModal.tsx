@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { X } from 'lucide-react'
+import { ArrowUpRight, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import type { Project } from '../data/portfolio'
 
@@ -39,12 +39,15 @@ export default function ProjectModal({ project, close }: { project: Project | nu
   return <AnimatePresence>{project && <motion.div className="modal-backdrop" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={close}>
     <motion.div ref={modalRef} className="modal" role="dialog" aria-modal="true" aria-labelledby="project-title" initial={{ opacity: 0, y: 40, scale: .96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 20 }} onMouseDown={e => e.stopPropagation()}>
       <button ref={closeRef} className="icon-button modal-close" onClick={close} aria-label="Close project details"><X /></button>
-      <span className="eyebrow">Selected project</span>
+      <span className="eyebrow">{project.url ? 'Live product' : 'Selected project'}</span>
       <h2 id="project-title">{project.title}</h2>
+      {project.image && <img className="modal-shot" src={project.image} alt={`${project.title} homepage`} width={1200} height={667} />}
       <p className="modal-summary">{project.summary}</p>
       <div className="tag-row">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
       <div className="modal-rule" />
-      <p className="mini-label">SUPPORTED FEATURES</p>
-      <ul className="feature-list">{project.features.map(item => <li key={item}>{item}</li>)}</ul>    </motion.div>
+      <p className="mini-label">KEY FEATURES</p>
+      <ul className="feature-list">{project.features.map(item => <li key={item}>{item}</li>)}</ul>
+      {project.url && <a className="button button-primary modal-visit" href={project.url} target="_blank" rel="noreferrer">Visit live site <ArrowUpRight size={16} /></a>}
+    </motion.div>
   </motion.div>}</AnimatePresence>
 }

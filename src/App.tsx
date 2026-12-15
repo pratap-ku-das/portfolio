@@ -6,7 +6,7 @@ import {
   Sparkles, X, Zap,
 } from 'lucide-react'
 import {
-  certifications, education, experience, identity, interests, profileCards, projects,
+  certifications, education, experience, identity, interests, liveProducts, profileCards, projects,
   skillGroups, ventureNodes, type Project,
 } from './data/portfolio'
 import { useInView } from './hooks/useInView'
@@ -168,7 +168,26 @@ function Projects() {
   const close = useCallback(() => setSelected(null), [])
   return <section className="section projects" id="projects">
     <div className="container">
-      <SectionHead kicker="05 · SELECTED WORK" title={<>Interfaces for ideas.<br /><em>Systems for reality.</em></>} copy="A project archive spanning business systems and focused frontend explorations. Select a screen to inspect it." />
+      <SectionHead kicker="05 · SELECTED WORK" title={<>Interfaces for ideas.<br /><em>Systems for reality.</em></>} copy="Live products from BalajiOne Enterprises, followed by earlier business systems and frontend explorations. Select any screen to inspect it." />
+      <div className="work-label"><span className="eyebrow">Live products</span><small><i /> Online now</small></div>
+      <div className="live-grid">{liveProducts.map((project, i) => <Reveal className="live-card" key={project.title} delay={i * .08}>
+        <article style={{ '--accent': project.accent } as React.CSSProperties}>
+          <button className="live-shot" onClick={() => setSelected(project)} data-cursor="VIEW" aria-label={`${project.title}: view details`}>
+            <span className="window-bar"><i /><i /><i /><small>{new URL(project.url!).host}</small></span>
+            <img src={project.image} alt={`${project.title} homepage`} width={1200} height={667} loading="lazy" decoding="async" />
+          </button>
+          <div className="live-body">
+            <span className="live-tags">{project.stack.join(' · ')}</span>
+            <h3>{project.title}</h3>
+            <p>{project.summary}</p>
+            <div className="live-actions">
+              <a className="button button-primary" href={project.url} target="_blank" rel="noreferrer" data-cursor="VISIT">Visit live <ArrowUpRight size={16} /></a>
+              <button className="button button-ghost" onClick={() => setSelected(project)}>Details</button>
+            </div>
+          </div>
+        </article>
+      </Reveal>)}</div>
+      <div className="work-label"><span className="eyebrow">Earlier work</span></div>
       <div className="project-desk">{projects.map((project, i) => <Reveal className={`project-position project-pos-${i + 1}`} key={project.title} delay={i * .06}>
         <button className="project-window" onClick={() => setSelected(project)} data-cursor="VIEW" style={{ '--accent': project.accent } as React.CSSProperties}>
           <span className="window-bar"><i /><i /><i /><small>{String(i + 1).padStart(2, '0')} / PKD.LAB</small></span>

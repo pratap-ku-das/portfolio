@@ -1,10 +1,19 @@
+import orbitHrShot from '../assets/projects/orbithr.webp'
+import balajiOneShot from '../assets/projects/balajione.webp'
+import invoiceShot from '../assets/projects/balajione-invoice.webp'
+
 export type Project = {
   title: string
   date?: string
+  /** Short tags shown on cards: tech stack, or product category for live products. */
   stack: string[]
   summary: string
   features: string[]
   accent: string
+  /** Live site, shown as "Visit live site". */
+  url?: string
+  /** Screenshot shown on the card and in the dialog. */
+  image?: string
 }
 
 export const identity = {
@@ -56,6 +65,45 @@ export const experience = [
   {
     period: '2023 — 2024', role: 'Supervisor', company: 'Think Caffe Cultural Pvt. Ltd.',
     detail: 'Managed daily operations, coordinated teams, and resolved conflicts under pressure, improving customer retention and satisfaction by 15%.',
+  },
+]
+
+// Shipped BalajiOne products, shown first with screenshots and live links.
+export const liveProducts: Project[] = [
+  {
+    title: 'OrbitHR', url: 'https://hr.balajione.dev', image: orbitHrShot, accent: '#a78bfa',
+    stack: ['HRMS', 'Payroll', 'Attendance'],
+    summary: 'The people platform for modern India: one workspace for people, payroll, time, talent, and every moment in between.',
+    features: [
+      'Team dashboard with headcount, attendance, and engagement at a glance',
+      'Payroll runs with disbursement tracking',
+      'Attendance and leave requests with instant approvals',
+      'Onboarding for new teammates',
+      'Self-serve sign-up with a 14-day free trial',
+    ],
+  },
+  {
+    title: 'BalajiOne Invoice', url: 'https://invoice.balajione.dev', image: invoiceShot, accent: '#818cf8',
+    stack: ['GST billing', 'Inventory', 'Android'],
+    summary: 'A billing suite for Indian businesses: GST-compliant invoices in seconds, with taxes auto-calculated by state code.',
+    features: [
+      'GST-compliant invoicing with AI-assisted billing',
+      'Live inventory tracking across multiple branches',
+      'Auto-generated UPI payment QR codes',
+      'Thermal POS receipt printing',
+      'Android app and public API docs',
+    ],
+  },
+  {
+    title: 'BalajiOne', url: 'https://balajione.dev', image: balajiOneShot, accent: '#c6ff3d',
+    stack: ['Studio website', 'AI', 'Product design'],
+    summary: 'The home of BalajiOne Enterprises, an independent Indian digital product studio bringing strategy, design, AI, and engineering together.',
+    features: [
+      'Work, expertise, process, and studio sections',
+      'Site-wide search with a ⌘K shortcut',
+      'Built-in chat assistant',
+      'Bold editorial design system',
+    ],
   },
 ]
 
