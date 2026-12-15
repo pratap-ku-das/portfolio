@@ -83,15 +83,15 @@
 }
 
 .avatar-status span {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: .14em;
 }
 
 .avatar-status small {
   margin-top: 4px;
-  color: #6d7d79;
-  font-size: 7px;
+  color: var(--muted);
+  font-size: 11px;
   letter-spacing: .13em;
 }
 
