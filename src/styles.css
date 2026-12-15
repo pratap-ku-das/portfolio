@@ -70,7 +70,13 @@ nav a:hover { color: var(--text); }
 .hero-links svg { width: 15px; }
 .hero-links a:hover { color: var(--text); }
 .hero-visual { position: relative; z-index: 1; min-height: 100vh; border-left: 1px solid var(--line); background: radial-gradient(circle at 50% 50%, rgba(82, 218, 182, .09), transparent 52%); }
-.scene { width: 100%; height: 100%; min-height: 450px; }
+.scene { position: relative; width: 100%; height: 100%; min-height: 450px; }
+/* Static stand-ins for the 3D scenes (phones and reduced motion) */
+.scene-fallback { position: absolute; inset: 0; }
+.fallback-workspace { background: radial-gradient(circle, rgba(137,232,202,.18), transparent 50%); }
+.fallback-timeline { inset: 8% 0; background: url('./assets/fallback-timeline.svg') center / contain no-repeat; }
+.fallback-lab { inset: 6%; background: url('./assets/fallback-lab.svg') center / contain no-repeat; animation: fallback-float 6s ease-in-out infinite; }
+@keyframes fallback-float { 50% { transform: translateY(-8px); } }
 .hero .scene { height: 100vh; }
 .scene-loader { position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; border: 1px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
@@ -209,7 +215,6 @@ nav a:hover { color: var(--text); }
   .skill-grid { grid-template-columns: 1fr; }.skill-group { display: block; min-height: 240px; }.skill-group > div:last-child { margin-top: 35px; }.beyond-code { grid-template-columns: 1fr; margin-top: 70px; }.beyond-code > div:first-child { grid-column: auto; }
   .education-layout { gap: 60px; }.education-item { grid-template-columns: 65px 1fr; }.education-item h3 { font-size: 23px; }.certificate-grid { grid-template-columns: 1fr; }
   .interest-row { grid-template-columns: 1fr 1fr; }.interest { min-height: 100px; border-bottom: 1px solid var(--line); }.interest:last-child { border-right: 0; }.contact { padding-top: 100px; }.contact h2 { font-size: 64px; }.contact-lead br { display: none; }.contact-actions { flex-direction: column; }.contact-grid { grid-template-columns: 1fr; margin-top: 80px; }.footer-line { display: flex; gap: 18px; flex-direction: column; }.footer-line > span:nth-child(2) { text-align: left; }.footer-line > div { justify-content: flex-start; }
-  .fallback-workspace { background: radial-gradient(circle, rgba(137,232,202,.18), transparent 50%); }.fallback-timeline { background: linear-gradient(90deg, transparent 49.8%, rgba(137,232,202,.3) 50%, transparent 50.2%); }.fallback-lab { background: radial-gradient(circle, rgba(137,232,202,.15), transparent 50%); }
 }
 
 @media (prefers-reduced-motion: reduce) {

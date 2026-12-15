@@ -10,6 +10,7 @@ import {
   skillGroups, ventureNodes, type Project,
 } from './data/portfolio'
 import { useInView } from './hooks/useInView'
+import { useMediaQuery } from './hooks/useMediaQuery'
 import ProjectModal from './components/ProjectModal'
 import avatarImage from './assets/pratap-profile.webp'
 
@@ -28,9 +29,12 @@ function Reveal({ children, className = '', delay = 0 }: { children: React.React
 function SceneViewport({ variant, className = '' }: { variant: 'workspace' | 'timeline' | 'lab', className?: string }) {
   const { ref, visible, seen } = useInView<HTMLDivElement>()
   const reduced = useReducedMotion()
+  // Phones get the static CSS version: the 3D chunk is never downloaded there.
+  const mobile = useMediaQuery('(max-width: 767px)')
+  const use3D = !reduced && !mobile
   return <div ref={ref} className={`scene ${className}`} aria-hidden="true">
-    {seen && !reduced && <Suspense fallback={<div className="scene-loader" /> }><Scene variant={variant} active={visible} /></Suspense>}
-    {reduced && <div className={`scene-fallback fallback-${variant}`} />}
+    {seen && use3D && <Suspense fallback={<div className="scene-loader" /> }><Scene variant={variant} active={visible} /></Suspense>}
+    {!use3D && <div className={`scene-fallback fallback-${variant}`} />}
   </div>
 }
 
