@@ -114,11 +114,6 @@ export const projects: Project[] = [
     features: ['Centralizes solar project lifecycles', 'Addresses operational bottlenecks', 'Automates financial tracking'],
   },
   {
-    title: 'Invoice Management', stack: ['React', 'Tailwind CSS'], accent: '#a5b4fc',
-    summary: 'A responsive workflow for accurate business invoicing and financial tracking.',
-    features: ['Streamlined invoicing workflow', 'Responsive interface', 'Financial tracking support'],
-  },
-  {
     title: 'Age Calculator', date: 'Aug 2025', stack: ['HTML', 'CSS', 'JavaScript'], accent: '#f4ca8b',
     summary: 'An interactive web app that calculates precise age in years, months, and days.',
     features: ['Precise date calculation', 'Responsive UI', 'Clear output states'],
