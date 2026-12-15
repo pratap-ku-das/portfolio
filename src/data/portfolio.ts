@@ -18,8 +18,7 @@ export const identity = {
   email: 'pratapkudas111@gmail.com',
   emailHref: 'mailto:pratapkudas111@gmail.com',
   linkedin: 'https://www.linkedin.com/in/pratap-kumar-das-08a5a7252',
-  github: 'https://github.com/pratap-ku-das/portfolio',
-  githubClone: 'https://github.com/pratap-ku-das/portfolio.git',
+  github: 'https://github.com/pratap-ku-das',
   resume: '/Pratap-Kumar-Das-Resume.pdf',
 }
 
@@ -35,8 +34,7 @@ export const ventureNodes = ['Software', 'Web apps', 'AI-powered products', 'Dig
 export const experience = [
   {
     period: '2023 — 2024', role: 'Supervisor', company: 'Think Caffe Cultural Pvt. Ltd.',
-    detail: 'Managed daily operations, coordinated teams, supported customer satisfaction, and resolved conflicts under pressure.',
-    note: 'The professional profile additionally reports a 15% improvement in customer retention and satisfaction.',
+    detail: 'Managed daily operations, coordinated teams, and resolved conflicts under pressure, improving customer retention and satisfaction by 15%.',
   },
   {
     period: 'JUN 2025 — PRESENT', role: 'Head of Operations & Website Coordinator', company: 'SolarBee',
@@ -108,18 +106,7 @@ export const education = [
 
 export const certifications = [
   { name: 'Java OOPS', issuer: 'SkillUp', date: 'June 2025', text: 'Industry-relevant object-oriented programming concepts for software development.' },
-  { name: 'Power BI Workshop', issuer: 'SkillUp', date: '', text: 'Listed in the professional profile.' },
+  { name: 'Power BI Workshop', issuer: 'SkillUp', date: '', text: 'Power BI workshop by SkillUp.' },
 ]
 
 export const interests = ['Art', 'Chess', 'Travel', 'Dance', 'eSports']
-
-export const sourceReview = {
-  reviewed: ['Profile.pdf', 'Pratap Kumar Das V5.pdf', 'PRATAP_KUMAR_DAS_V5.pdf'],
-  conflicts: [
-    { field: 'MCA GPA', values: ['8.4/10', '9.01/10'], resolution: 'Owner confirmed 9.1/10.' },
-    { field: 'MCA completion', values: ['April 2026', 'July 2026', 'Expected August 2026'], resolution: 'Owner confirmed August 2026.' },
-    { field: 'Veteran internship end', values: ['August 2026', 'September 2026'], resolution: 'Owner confirmed August 2026.' },
-    { field: 'Email', values: ['pratap.kumar.das@rcm.ac', 'pratapkudas111@gmail.com'], resolution: 'Owner confirmed pratapkudas111@gmail.com.' },
-    { field: 'LinkedIn slug', values: ['pratapkumar-das-085a67252', 'pratap-kumar-das-08a5a7252'], resolution: 'Owner confirmed pratap-kumar-das-08a5a7252.' },
-  ],
-}

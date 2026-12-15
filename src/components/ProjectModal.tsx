@@ -21,8 +21,6 @@ export default function ProjectModal({ project, close }: { project: Project | nu
       <div className="tag-row">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
       <div className="modal-rule" />
       <p className="mini-label">SUPPORTED FEATURES</p>
-      <ul className="feature-list">{project.features.map(item => <li key={item}>{item}</li>)}</ul>
-      <p className="source-note">Project details are limited to information provided in the source résumé.</p>
-    </motion.div>
+      <ul className="feature-list">{project.features.map(item => <li key={item}>{item}</li>)}</ul>    </motion.div>
   </motion.div>}</AnimatePresence>
 }

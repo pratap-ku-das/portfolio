@@ -1,5 +1,5 @@
 import { Canvas, useFrame } from '@react-three/fiber'
-import { Float, Line, MeshTransmissionMaterial } from '@react-three/drei'
+import { Float, Line } from '@react-three/drei'
 import { useMemo, useRef } from 'react'
 import * as THREE from 'three'
 
@@ -60,7 +60,7 @@ function Lab() {
   useFrame((_, d) => { if (core.current) { core.current.rotation.x += d * .16; core.current.rotation.y += d * .25 } })
   const nodes = [[0, 2.2, 0], [2.2, .7, 0], [1.4, -1.9, 0], [-1.4, -1.9, 0], [-2.2, .7, 0]] as [number, number, number][]
   return <group rotation={[.1, 0, 0]}>
-    <mesh ref={core}><octahedronGeometry args={[.7, 0]} /><MeshTransmissionMaterial color="#7ce5c2" transmission={.75} thickness={1.2} roughness={.12} /></mesh>
+    <mesh ref={core}><octahedronGeometry args={[.7, 0]} /><meshPhysicalMaterial color="#7ce5c2" transmission={.75} thickness={1.2} roughness={.12} metalness={.1} ior={1.4} clearcoat={1} emissive="#1b594a" emissiveIntensity={.4} /></mesh>
     {nodes.map((p, i) => <group key={i}>
       <Line points={[[0, 0, 0], p]} color="#27544e" lineWidth={1} />
       <Float speed={1.1 + i * .1} floatIntensity={.25}><mesh position={p}><dodecahedronGeometry args={[.28, 0]} /><meshStandardMaterial color={i === 0 ? '#e8ff87' : '#5cae9b'} wireframe /></mesh></Float>
@@ -69,8 +69,8 @@ function Lab() {
   </group>
 }
 
-export default function Scene({ variant }: { variant: Variant }) {
-  return <Canvas camera={{ position: [0, 0, variant === 'workspace' ? 7 : 6], fov: 43 }} dpr={[1, 1.5]} gl={{ antialias: true, powerPreference: 'high-performance', alpha: true }}>
+export default function Scene({ variant, active = true }: { variant: Variant, active?: boolean }) {
+  return <Canvas frameloop={active ? 'always' : 'never'} camera={{ position: [0, 0, variant === 'workspace' ? 7 : 6], fov: 43 }} dpr={[1, 1.5]} gl={{ antialias: true, powerPreference: 'high-performance', alpha: true }}>
     <ambientLight intensity={.8} />
     <directionalLight position={[3, 4, 5]} intensity={2.2} color="#cffff0" />
     <pointLight position={[-3, -2, 3]} color="#4365ff" intensity={12} />

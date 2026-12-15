@@ -16,4 +16,12 @@ npm run build
 npm run preview
 ```
 
+## Deploy
+
+GitHub Pages serves the `gh-pages` branch. To publish:
+
+```bash
+npm run deploy
+```
+
 Production domain: [portfolio.pratap.website](https://portfolio.pratap.website)

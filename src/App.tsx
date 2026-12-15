@@ -11,7 +11,7 @@ import {
 } from './data/portfolio'
 import { useInView } from './hooks/useInView'
 import ProjectModal from './components/ProjectModal'
-import avatarImage from './assets/pratap-profile-original.png'
+import avatarImage from './assets/pratap-profile.webp'
 
 const Scene = lazy(() => import('./components/Scene'))
 
@@ -26,10 +26,10 @@ function Reveal({ children, className = '', delay = 0 }: { children: React.React
 }
 
 function SceneViewport({ variant, className = '' }: { variant: 'workspace' | 'timeline' | 'lab', className?: string }) {
-  const { ref, visible } = useInView<HTMLDivElement>()
+  const { ref, visible, seen } = useInView<HTMLDivElement>()
   const reduced = useReducedMotion()
   return <div ref={ref} className={`scene ${className}`} aria-hidden="true">
-    {visible && !reduced && <Suspense fallback={<div className="scene-loader" /> }><Scene variant={variant} /></Suspense>}
+    {seen && !reduced && <Suspense fallback={<div className="scene-loader" /> }><Scene variant={variant} active={visible} /></Suspense>}
     {reduced && <div className={`scene-fallback fallback-${variant}`} />}
   </div>
 }
@@ -91,7 +91,7 @@ function Hero() {
       <SceneViewport variant="workspace" />
       <motion.div className="hero-avatar" initial={{ opacity: 0, x: 45 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 1, delay: .65, ease: [.22, 1, .36, 1] }}>
         <div className="avatar-orbit" aria-hidden="true" />
-        <div className="avatar-frame"><img src={avatarImage} alt="Portrait photograph of Pratap Kumar Das" /></div>
+        <div className="avatar-frame"><img src={avatarImage} width={900} height={1200} fetchPriority="high" decoding="async" alt="Portrait photograph of Pratap Kumar Das" /></div>
         <div className="avatar-status"><i /><span>PRATAP.DIGITAL</span><small>AVAILABLE TO BUILD</small></div>
       </motion.div>
       <div className="visual-caption"><span>01 / DIGITAL WORKSPACE</span><span>WEB · SOFTWARE · BUSINESS</span></div>
@@ -138,7 +138,7 @@ function Journey() {
         <div className="journey-scene"><SceneViewport variant="timeline" /><span className="vertical-label">CAREER SIGNAL / 2023—NOW</span></div>
         <div className="timeline">{experience.map((item, i) => <Reveal className="timeline-item" key={`${item.company}-${item.role}`}>
           <div className="timeline-index">{String(i + 1).padStart(2, '0')}</div>
-          <div><span className="timeline-period">{item.period}</span><h3>{item.role}</h3><h4>{item.company}</h4><p>{item.detail}</p>{item.note && <small>{item.note}</small>}</div>
+          <div><span className="timeline-period">{item.period}</span><h3>{item.role}</h3><h4>{item.company}</h4><p>{item.detail}</p></div>
         </Reveal>)}</div>
       </div>
     </div>
@@ -179,7 +179,7 @@ function Projects() {
 function Stack() {
   return <section className="section stack" id="stack">
     <div className="container">
-      <SectionHead kicker="06 · CAPABILITIES" title={<>Developer <em>stack.</em></>} copy="A category view of the tools and domains represented across the source documents—without artificial proficiency scores." />
+      <SectionHead kicker="06 · CAPABILITIES" title={<>Developer <em>stack.</em></>} copy="The languages, frameworks, and domains I use to turn business requirements into working software." />
       <div className="skill-grid">{skillGroups.map((group, i) => <Reveal className="skill-group" key={group.title} delay={i * .08}><div className="skill-heading"><span>0{i + 1}</span><h3>{group.title}</h3></div><div>{group.items.map(item => <span className="skill-pill" key={item}>{item}</span>)}</div></Reveal>)}</div>
       <div className="beyond-code">
         <Reveal><span className="eyebrow">BEYOND CODE</span><h3>Technology is only half<br />of the equation.</h3></Reveal>
