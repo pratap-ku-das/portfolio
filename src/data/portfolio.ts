@@ -12,6 +12,8 @@ export type Project = {
   accent: string
   /** Live site, shown as "Visit live site". */
   url?: string
+  /** Public source code, shown as "View source". */
+  repo?: string
   /** Screenshot shown on the card and in the dialog. */
   image?: string
 }
@@ -114,9 +116,17 @@ export const projects: Project[] = [
     features: ['Centralizes solar project lifecycles', 'Addresses operational bottlenecks', 'Automates financial tracking'],
   },
   {
-    title: 'Personal Portfolio', stack: ['HTML', 'CSS', 'JavaScript'], accent: '#c5a3ff',
-    summary: 'A deployed portfolio focused on clear navigation and responsive presentation.',
-    features: ['Project and skill showcase', 'Responsive layout', 'User-friendly navigation'],
+    title: 'Interactive 3D Portfolio', date: 'Sep 2026', accent: '#c5a3ff',
+    stack: ['React', 'TypeScript', 'Three.js', 'Framer Motion', 'Vite'],
+    repo: 'https://github.com/pratap-ku-das/portfolio',
+    summary: 'The site you are on: an interactive portfolio built with React, TypeScript, and Three.js, tuned for speed and accessibility.',
+    features: [
+      'Real-time 3D scenes with React Three Fiber, lazy-loaded and paused off-screen',
+      'Static SVG fallbacks for phones and reduced-motion visitors',
+      'Keyboard-accessible project dialogs with focus management',
+      'Optimized images, link previews, and structured data for search',
+      'Deployed to GitHub Pages on a custom domain',
+    ],
   },
 ]
 

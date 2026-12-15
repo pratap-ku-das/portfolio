@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUpRight, X } from 'lucide-react'
+import { ArrowUpRight, Github, X } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import type { Project } from '../data/portfolio'
 
@@ -47,7 +47,10 @@ export default function ProjectModal({ project, close }: { project: Project | nu
       <div className="modal-rule" />
       <p className="mini-label">KEY FEATURES</p>
       <ul className="feature-list">{project.features.map(item => <li key={item}>{item}</li>)}</ul>
-      {project.url && <a className="button button-primary modal-visit" href={project.url} target="_blank" rel="noreferrer">Visit live site <ArrowUpRight size={16} /></a>}
+      {(project.url || project.repo) && <div className="modal-links">
+        {project.url && <a className="button button-primary" href={project.url} target="_blank" rel="noreferrer">Visit live site <ArrowUpRight size={16} /></a>}
+        {project.repo && <a className={`button ${project.url ? 'button-ghost' : 'button-primary'}`} href={project.repo} target="_blank" rel="noreferrer"><Github size={16} /> View source</a>}
+      </div>}
     </motion.div>
   </motion.div>}</AnimatePresence>
 }

@@ -174,7 +174,7 @@ nav a:hover { color: var(--text); }
 .live-actions button { color: var(--text); font-family: inherit; cursor: pointer; }
 .modal { max-height: calc(100dvh - 48px); overflow-y: auto; }
 .modal-shot { display: block; width: 100%; height: auto; margin: 0 0 24px; border: 1px solid var(--line); border-radius: 4px; }
-.modal-visit { margin-top: 30px; }
+.modal-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
 .project-desk { position: relative; min-height: var(--desk-h, 1080px); margin-top: 20px; perspective: 1200px; }
 .project-desk::before { content: ''; position: absolute; left: 50%; top: 50%; width: 70%; height: 70%; border: 1px solid rgba(137,232,202,.12); border-radius: 50%; transform: translate(-50%,-50%); box-shadow: 0 0 180px rgba(71,169,142,.08); }
 .project-position { position: absolute; width: 44%; }
