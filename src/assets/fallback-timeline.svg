@@ -4,8 +4,8 @@
     <radialGradient id="y"><stop offset="0" stop-color="#e8ff87" stop-opacity=".5"/><stop offset="1" stop-color="#e8ff87" stop-opacity="0"/></radialGradient>
   </defs>
   <polyline points="100,25 51,95 146,165 65,235 149,305 100,375" fill="none" stroke="#376d65" stroke-width="1.2"/>
-  <g fill="url(#g)"><circle cx="100" cy="25" r="18"/><circle cx="51" cy="95" r="18"/><circle cx="146" cy="165" r="18"/><circle cx="65" cy="235" r="18"/><circle cx="149" cy="305" r="18"/></g>
-  <g fill="#88ebcb"><circle cx="100" cy="25" r="7"/><circle cx="51" cy="95" r="7"/><circle cx="146" cy="165" r="7"/><circle cx="65" cy="235" r="7"/><circle cx="149" cy="305" r="7"/></g>
-  <circle cx="100" cy="375" r="30" fill="url(#y)"/>
-  <circle cx="100" cy="375" r="13" fill="#e8ff87"/>
+  <g fill="url(#g)"><circle cx="51" cy="95" r="18"/><circle cx="146" cy="165" r="18"/><circle cx="65" cy="235" r="18"/><circle cx="149" cy="305" r="18"/><circle cx="100" cy="375" r="18"/></g>
+  <g fill="#88ebcb"><circle cx="51" cy="95" r="7"/><circle cx="146" cy="165" r="7"/><circle cx="65" cy="235" r="7"/><circle cx="149" cy="305" r="7"/><circle cx="100" cy="375" r="7"/></g>
+  <circle cx="100" cy="25" r="30" fill="url(#y)"/>
+  <circle cx="100" cy="25" r="13" fill="#e8ff87"/>
 </svg>

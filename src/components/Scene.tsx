@@ -50,7 +50,7 @@ function Timeline() {
   return <group ref={ref}>
     <Line points={points} color="#376d65" lineWidth={1} />
     {points.map((p, i) => <Float key={i} speed={1 + i * .1} floatIntensity={.2}>
-      <mesh position={p}><sphereGeometry args={[i === 5 ? .22 : .12, 16, 16]} /><meshStandardMaterial color={i === 5 ? '#e8ff87' : '#88ebcb'} emissive="#1b594a" emissiveIntensity={1.2} /></mesh>
+      <mesh position={p}><sphereGeometry args={[i === 0 ? .22 : .12, 16, 16]} /><meshStandardMaterial color={i === 0 ? '#e8ff87' : '#88ebcb'} emissive="#1b594a" emissiveIntensity={1.2} /></mesh>
     </Float>)}
   </group>
 }
@@ -70,7 +70,7 @@ function Lab() {
 }
 
 export default function Scene({ variant, active = true }: { variant: Variant, active?: boolean }) {
-  return <Canvas frameloop={active ? 'always' : 'never'} camera={{ position: [0, 0, variant === 'workspace' ? 7 : 6], fov: 43 }} dpr={[1, 1.5]} gl={{ antialias: true, powerPreference: 'high-performance', alpha: true }}>
+  return <Canvas frameloop={active ? 'always' : 'never'} camera={{ position: [0, 0, variant === 'workspace' ? 7 : variant === 'timeline' ? 7.6 : 6], fov: 43 }} dpr={[1, 1.5]} gl={{ antialias: true, powerPreference: 'high-performance', alpha: true }}>
     <ambientLight intensity={.8} />
     <directionalLight position={[3, 4, 5]} intensity={2.2} color="#cffff0" />
     <pointLight position={[-3, -2, 3]} color="#4365ff" intensity={12} />

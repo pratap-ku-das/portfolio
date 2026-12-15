@@ -31,14 +31,19 @@ export const profileCards = [
 
 export const ventureNodes = ['Software', 'Web apps', 'AI-powered products', 'Digital transformation', 'Business technology']
 
+// Newest first: current roles, then past roles by end date.
 export const experience = [
   {
-    period: '2023 — 2024', role: 'Supervisor', company: 'Think Caffe Cultural Pvt. Ltd.',
-    detail: 'Managed daily operations, coordinated teams, and resolved conflicts under pressure, improving customer retention and satisfaction by 15%.',
+    period: 'JUL 2026 — PRESENT', role: 'Founder', company: 'BalajiOne Enterprises',
+    detail: 'Building a technology venture focused on innovative software, custom web applications, AI-powered products, and digital transformation services.',
   },
   {
     period: 'JUN 2025 — PRESENT', role: 'Head of Operations & Website Coordinator', company: 'SolarBee',
     detail: 'Connects solar business operations with web requirements; maintains service, pricing, contact, and franchise content using HTML, CSS, JavaScript, and Git.',
+  },
+  {
+    period: 'MAY — AUG 2026', role: 'Software Engineer Intern', company: 'Veteran Ventures & Services Pvt. Ltd.',
+    detail: 'Worked in a development team environment across application building, testing, maintenance, and real-world engineering practice.',
   },
   {
     period: 'JUL 2025 — APR 2026', role: 'Operation Executive', company: 'Pragati Ecosolar',
@@ -49,12 +54,8 @@ export const experience = [
     detail: 'Practised responsive interface development with HTML, CSS, and JavaScript in a virtual internship.',
   },
   {
-    period: 'MAY — AUG 2026', role: 'Software Engineer Intern', company: 'Veteran Ventures & Services Pvt. Ltd.',
-    detail: 'Worked in a development team environment across application building, testing, maintenance, and real-world engineering practice.',
-  },
-  {
-    period: 'JUL 2026 — PRESENT', role: 'Founder', company: 'BalajiOne Enterprises',
-    detail: 'Building a technology venture focused on innovative software, custom web applications, AI-powered products, and digital transformation services.',
+    period: '2023 — 2024', role: 'Supervisor', company: 'Think Caffe Cultural Pvt. Ltd.',
+    detail: 'Managed daily operations, coordinated teams, and resolved conflicts under pressure, improving customer retention and satisfaction by 15%.',
   },
 ]
 

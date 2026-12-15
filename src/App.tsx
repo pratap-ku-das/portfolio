@@ -139,7 +139,7 @@ function Journey() {
     <div className="container">
       <SectionHead kicker="03 · EXPERIENCE" title={<>From operations to <em>engineering.</em></>} copy="A career path where customer-facing operations, solar business context, and software development converge." />
       <div className="journey-layout">
-        <div className="journey-scene"><SceneViewport variant="timeline" /><span className="vertical-label">CAREER SIGNAL / 2023—NOW</span></div>
+        <div className="journey-scene"><SceneViewport variant="timeline" /><span className="vertical-label">CAREER SIGNAL / NOW—2023</span></div>
         <div className="timeline">{experience.map((item, i) => <Reveal className="timeline-item" key={`${item.company}-${item.role}`}>
           <div className="timeline-index">{String(i + 1).padStart(2, '0')}</div>
           <div><span className="timeline-period">{item.period}</span><h3>{item.role}</h3><h4>{item.company}</h4><p>{item.detail}</p></div>
