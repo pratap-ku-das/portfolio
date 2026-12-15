@@ -163,6 +163,9 @@ function SolarERP() {
   </section>
 }
 
+// Top offset (px) of each hand-placed card in .project-pos-1…6; the desk is sized to fit the last one.
+const deskTops = [0, 110, 370, 500, 730, 800]
+
 function Projects() {
   const [selected, setSelected] = useState<Project | null>(null)
   const close = useCallback(() => setSelected(null), [])
@@ -188,7 +191,7 @@ function Projects() {
         </article>
       </Reveal>)}</div>
       <div className="work-label"><span className="eyebrow">Earlier work</span></div>
-      <div className="project-desk">{projects.map((project, i) => <Reveal className={`project-position project-pos-${i + 1}`} key={project.title} delay={i * .06}>
+      <div className="project-desk" style={{ '--desk-h': `${deskTops[projects.length - 1] + 300}px` } as React.CSSProperties}>{projects.map((project, i) => <Reveal className={`project-position project-pos-${i + 1}`} key={project.title} delay={i * .06}>
         <button className="project-window" onClick={() => setSelected(project)} data-cursor="VIEW" style={{ '--accent': project.accent } as React.CSSProperties}>
           <span className="window-bar"><i /><i /><i /><small>{String(i + 1).padStart(2, '0')} / PKD.LAB</small></span>
           <span className="window-content"><small>{project.date || 'SELECTED PROJECT'}</small><strong>{project.title}</strong><span className="window-tags">{project.stack.slice(0, 3).join(' · ')}</span><i className="project-arrow"><ArrowUpRight /></i></span>

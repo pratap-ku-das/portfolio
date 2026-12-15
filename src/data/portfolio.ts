@@ -114,21 +114,6 @@ export const projects: Project[] = [
     features: ['Centralizes solar project lifecycles', 'Addresses operational bottlenecks', 'Automates financial tracking'],
   },
   {
-    title: 'Age Calculator', date: 'Aug 2025', stack: ['HTML', 'CSS', 'JavaScript'], accent: '#f4ca8b',
-    summary: 'An interactive web app that calculates precise age in years, months, and days.',
-    features: ['Precise date calculation', 'Responsive UI', 'Clear output states'],
-  },
-  {
-    title: 'Simple Calculator', stack: ['HTML', 'CSS', 'JavaScript'], accent: '#e6a0ba',
-    summary: 'A clean calculator experience for everyday arithmetic.',
-    features: ['Core arithmetic operations', 'Input validation', 'Clean user interface'],
-  },
-  {
-    title: 'Image Gallery', stack: ['HTML', 'CSS', 'JavaScript'], accent: '#84c7f4',
-    summary: 'A responsive image collection with an interactive viewing experience.',
-    features: ['Responsive grid layout', 'Interactive image display', 'Device-friendly design'],
-  },
-  {
     title: 'Personal Portfolio', stack: ['HTML', 'CSS', 'JavaScript'], accent: '#c5a3ff',
     summary: 'A deployed portfolio focused on clear navigation and responsive presentation.',
     features: ['Project and skill showcase', 'Responsive layout', 'User-friendly navigation'],
